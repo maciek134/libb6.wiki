@@ -22,7 +22,7 @@ Reads current charging information from the charger.
 | @returns | [`b6::ChargeInfo`][s_chargeInfo] | current charge information |
 
 ### [`ChargeProfile`][s_chargeProfile]` b6::Device::getDefaultChargeProfile(BATTERY_TYPE type)`
-Get a sane (in my opinion) default charging profile for a battery type.
+Gets a sane (in my opinion) default charging profile for a battery type.
 
 | name     | type                                   | description                          |
 | -------- | -------------------------------------- | ------------------------------------ |
@@ -59,14 +59,14 @@ I have no idea what this is. Not the serial number displayed in the charger's UI
 | @returns | `int` | no idea     |
 
 ### `double b6::Device::getHWVersion()`
-Get hardware revision number.
+Returns hardware revision number.
 
 | name     | type     | description      |
 | -------- | -------- | ---------------- |
 | @returns | `double` | hardware version |
 
 ### `double b6::Device::getSWVersion()`
-Get firmware version.
+Returns firmware version.
 
 | name     | type     | description      |
 | -------- | -------- | ---------------- |
@@ -80,7 +80,7 @@ I have no idea what this is.
 | @returns | `bool` | no idea     |
 
 ### `int b6::Device::getCellCount()`
-Get the maximum number of cells the charger supports (6 or 8).
+Returns the maximum number of cells the charger supports (6 or 8).
 
 | name     | type  | description                                      |
 | -------- | ----- | ------------------------------------------------ |
