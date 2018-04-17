@@ -2,7 +2,7 @@ This page contains documentation of the `b6::Device` class.
 
 ### `b6::Device::Device()` constructor
 Initializes `libusb`, unloads the kernel driver if necessary (GNU/Linux only), claims the charger's USB interface and
-requests information about the charger.
+requests information about the charger (core type, hw version, etc...).
 
 ### `b6::Device::~Device()` destructor
 Releases the charger's USB interface, re-attaches the kernel driver if necessary and frees `libusb`.
