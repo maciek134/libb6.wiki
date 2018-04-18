@@ -22,14 +22,14 @@ This page contains documentation of the `b6::Device` class.
 | name     | type                             | description                                   |
 | -------- | -------------------------------- | --------------------------------------------- |
 | @returns | [`b6::ChargeInfo`][s_chargeInfo] | current charge information                    |
-| @throws  | `b6::ChargingError`              | throws an error if any occurs during charging |
+| @throws  | [`b6::ChargingError`][e_chError] | throws an error if any occurs during charging |
 
-### [`b6::ChargeProfile`][s_chargeProfile]` b6::Device::getDefaultChargeProfile(b6::BATTERY_TYPE type)`
+### [`b6::ChargeProfile`][s_chargeProfile]` b6::Device::getDefaultChargeProfile(`[`b6::BATTERY_TYPE`][e_batteryType]` type)`
 > Gets a sane (in my opinion) default charging profile for a battery type.
 
 | name     | type                                   | description                          |
 | -------- | -------------------------------------- | ------------------------------------ |
-| `type`   | `BATTERY_TYPE`                         | type of battery that will be charged |
+| `type`   | [`b6::BATTERY_TYPE`][e_batteryType]    | type of battery that will be charged |
 | @returns | [`b6::ChargeProfile`][s_chargeProfile] | default charging profile for `type`  |
 
 ### `void b6::Device::stopCharging()`
@@ -145,20 +145,24 @@ This page contains documentation of the `b6::Device` class.
 
 ## Misc
 
-### `static bool b6::Device::isBatteryLi(BATTERY_TYPE type)`
+### `static bool b6::Device::isBatteryLi(`[`b6::BATTERY_TYPE`][e_batteryType]` type)`
 > Checks whether the provided battery type is a Li-* battery.
 
-| name     | type   | description                      |
-| -------- | ------ | -------------------------------- |
-| @returns | `bool` | whether `type` is a Li-* battery |
+| name     | type   | description                                                   |
+| -------- | ------ | ------------------------------------------------------------- |
+| `type`   | [`b6::BATTERY_TYPE`][e_batteryType] | battery type to check            |
+| @returns | `bool`                              | whether `type` is a Li-* battery |
 
-### `static bool b6::Device::isBatteryNi(BATTERY_TYPE type)`
+### `static bool b6::Device::isBatteryNi(`[`b6::BATTERY_TYPE`][e_batteryType]` type)`
 > Checks whether the provided battery type is a Ni-* battery.
 
-| name     | type   | description                      |
-| -------- | ------ | -------------------------------- |
-| @returns | `bool` | whether `type` is a Ni-* battery |
+| name     | type   | description                                                   |
+| -------- | ------ | ------------------------------------------------------------- |
+| `type`   | [`b6::BATTERY_TYPE`][e_batteryType] | battery type to check            |
+| @returns | `bool`                              | whether `type` is a Ni-* battery |
 
 [s_sysInfo]: https://github.com/maciek134/libb6/wiki/Structures#sysinfo  "SysInfo documentation"
 [s_chargeInfo]: https://github.com/maciek134/libb6/wiki/Structures#chargeinfo  "ChargeInfo documentation"
 [s_chargeProfile]: https://github.com/maciek134/libb6/wiki/Structures#chargeprofile  "ChargeProfile documentation"
+[e_chError]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#errors  "ChargingError documentation"
+[e_batteryType]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#b6battery_type  "BATTERY_TYPE documentation"
