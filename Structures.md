@@ -55,18 +55,23 @@ struct ChargeProfile {
   uint16_t chargeCurrent, dischargeCurrent, cellDischargeVoltage, endVoltage, trickleCurrent;
 };
 ```
-|  field                 | type               | SI unit | description                                                  |
-| ---------------------- | ------------------ | ------- | ------------------------------------------------------------ |
-| `batteryType`          | `BATTERY_TYPE`     |         | the type of the battery that is going to be charged          |
-| `cellCount`            | `uint8_t`          |         | number of cells in the battery                               |
-| `rPeakCount`           | `uint8_t`          |         | number of re-pek cycles (Ni-* batteries, re-peak mode only)  |
-| `cycleType`            | `uint8_t`          |         | type of the cycles (Ni-* batteries, cycle mode only)         |
-| `cycleCount`           | `uint8_t`          |         | number of charge←→discharge cycles (Ni-* batteries, cycle mode only) |
-| `mode.li`              | `CHARGING_MODE_LI` |         | charging mode for the Li-* batteries                         |
-| `mode.ni`              | `CHARGING_MODE_NI` |         | charging mode for the Ni-* batteries                         |
-| `mode.pb`              | `CHARGING_MODE_PB` |         | charging mode for the lead-acid batteries                    |
-| `chargeCurrent`        | `uint16_t`         | mA      | charging current                                             |
-| `dischargeCurrent`     | `uint16_t`         | mA      | discharging current                                          |
-| `cellDischargeVoltage` | `uint16_t`         | mV      | voltage at which discharging stops (per cell)                |
-| `endVoltage`           | `uint16_t`         | mV      | voltage at which charging stops (per cell)                   |
-| `trickleCurrent`       | `uint16_t`         | mA      | trickle charging current (last phase of lead-acid charging)  |
+|  field                 | type                              | SI unit | description                                                  
+| ---------------------- | --------------------------------- | ------- | -----------
+| `batteryType`          | [`b6::BATTERY_TYPE`][e_battType]  |         | the type of the battery that is going to be charged          
+| `cellCount`            | `uint8_t`                         |         | number of cells in the battery                               
+| `rPeakCount`           | `uint8_t`                         |         | number of re-pek cycles (Ni-* batteries, re-peak mode only)  
+| `cycleType`            | `uint8_t`                         |         | type of the cycles (Ni-* batteries, cycle mode only)         
+| `cycleCount`           | `uint8_t`                         |         | number of charge←→discharge cycles (Ni-* batteries, cycle mode only) 
+| `mode.li`              | [`b6::CHARGING_MODE_LI`][e_chmLi] |         | charging mode for the Li-* batteries                         
+| `mode.ni`              | [`b6::CHARGING_MODE_NI`][e_chmNi] |         | charging mode for the Ni-* batteries                         
+| `mode.pb`              | [`b6::CHARGING_MODE_PB`][e_chmPb] |         | charging mode for the lead-acid batteries                    
+| `chargeCurrent`        | `uint16_t`                        | mA      | charging current                                             
+| `dischargeCurrent`     | `uint16_t`                        | mA      | discharging current                                          
+| `cellDischargeVoltage` | `uint16_t`                        | mV      | voltage at which discharging stops (per cell)                
+| `endVoltage`           | `uint16_t`                        | mV      | voltage at which charging stops (per cell)                   
+| `trickleCurrent`       | `uint16_t`                        | mA      | trickle charging current (last phase of lead-acid charging)  
+
+[e_chmLi]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#b6charging_mode_li  "CHARGING_MODE_LI documentation"
+[e_chmNi]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#b6charging_mode_ni  "CHARGING_MODE_NI documentation"
+[e_chmPb]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#b6charging_mode_pb  "CHARGING_MODE_PB documentation"
+[e_battType]: https://github.com/maciek134/libb6/wiki/Enums-&-Errors#b6battery_type  "BATTERY_TYPE documentation"
